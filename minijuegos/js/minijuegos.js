@@ -59,7 +59,7 @@ function crearHubScreen() {
       <!-- Header -->
       <div class="mj-header">
         <div class="mj-title retro-text">MINIJUEGOS</div>
-        <button class="mj-close-btn" onclick="cerrarHub()">✕</button>
+        <button class="mj-close-btn" onclick="cerrarHub()">✕ Cerrar</button>
       </div>
 
       <!-- Body -->
@@ -186,7 +186,7 @@ function crearPreviewScreen() {
 
   prev.innerHTML = `
     <div class="mj-preview-wrap">
-      <button class="mj-close-btn" onclick="cerrarPreview()">✕</button>
+      <button class="mj-close-btn" onclick="cerrarPreview()">✕ Cerrar</button>
       <button class="mj-back-btn" onclick="cerrarPreview()">← Volver</button>
 
       <div class="mj-preview-body">

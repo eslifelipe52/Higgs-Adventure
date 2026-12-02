@@ -57,7 +57,7 @@
   background: linear-gradient(160deg, rgba(14,8,40,0.99), rgba(5,2,18,0.99));
   border: 1px solid rgba(0,229,255,0.3);
   border-radius: 16px;
-  padding: 30px 32px 26px;
+  padding: 46px 32px 26px;
   box-shadow: 0 0 70px rgba(0,229,255,0.1), 0 20px 60px rgba(0,0,0,0.7);
   clip-path: polygon(0 14px,14px 0,calc(100% - 14px) 0,100% 14px,
                      100% calc(100% - 14px),calc(100% - 14px) 100%,
@@ -67,14 +67,25 @@
 }
 
 .auth-cerrar {
-  position: absolute; top: 12px; right: 14px;
-  width: 26px; height: 26px; border-radius: 4px;
-  background: transparent; color: var(--text2);
-  border: 1px solid rgba(255,255,255,0.15);
-  cursor: pointer; font-size: 13.5px; transition: all 0.2s;
-  display: flex; align-items: center; justify-content: center;
+  /* El botón va en su propio espacio arriba: la tarjeta le deja sitio con
+     padding-top para que no se monte sobre el logo. */
+  position: absolute; top: 12px; right: 18px;
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 6px 11px;
+  background: rgba(239,83,80,0.14);
+  border: 1px solid rgba(239,83,80,0.5);
+  color: #ff8585;
+  font-family: 'Orbitron', monospace;
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 0.8px; text-transform: uppercase;
+  border-radius: 6px; cursor: pointer; transition: all 0.2s;
+  line-height: 1;
 }
-.auth-cerrar:hover { border-color: var(--accent); color: var(--accent); }
+.auth-cerrar:hover {
+  background: rgba(239,83,80,0.3);
+  border-color: #ff6b6b; color: #fff;
+  box-shadow: 0 0 14px rgba(239,83,80,0.45);
+}
 
 .auth-logo {
   font-family: 'Orbitron', monospace;

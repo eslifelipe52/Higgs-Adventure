@@ -332,7 +332,7 @@ function _crearUI() {
   ov.className = 'auth-overlay hidden';
   ov.innerHTML = `
     <div class="auth-card">
-      <button class="auth-cerrar" id="auth-cerrar" title="Cerrar">✕</button>
+      <button class="auth-cerrar" id="auth-cerrar" title="Cerrar">✕ Cerrar</button>
       <div class="auth-logo">HIGGS ADVENTURE</div>
       <div class="auth-sub" id="auth-sub">Tu progreso, en cualquier computadora</div>
 

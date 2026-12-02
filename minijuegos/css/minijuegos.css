@@ -99,12 +99,24 @@
                2px 2px 0 rgba(124,77,255,0.6);
 }
 .mj-close-btn {
-  background: transparent; border: 1px solid rgba(255,255,255,0.2);
-  color: var(--text2); font-size: 15.5px; width: 30px; height: 30px;
-  border-radius: 4px; cursor: pointer; transition: all 0.2s;
-  display: flex; align-items: center; justify-content: center;
+  /* Botón de cerrar de las ventanas: rojo y con texto, para que se vea de
+     un vistazo dónde se cierra. */
+  display: inline-flex; align-items: center; gap: 7px;
+  padding: 7px 13px;
+  background: rgba(239,83,80,0.14);
+  border: 1px solid rgba(239,83,80,0.5);
+  color: #ff8585;
+  font-family: 'Orbitron', monospace;
+  font-size: 12px; font-weight: 700;
+  letter-spacing: 1px; text-transform: uppercase;
+  border-radius: 6px; cursor: pointer; transition: all 0.2s;
+  line-height: 1; white-space: nowrap;
 }
-.mj-close-btn:hover { border-color: var(--accent); color: var(--accent); }
+.mj-close-btn:hover {
+  background: rgba(239,83,80,0.3);
+  border-color: #ff6b6b; color: #fff;
+  box-shadow: 0 0 14px rgba(239,83,80,0.45);
+}
 
 /* Body */
 .mj-body {

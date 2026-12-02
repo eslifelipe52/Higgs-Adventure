@@ -483,9 +483,9 @@ function renderPerfil() {
       <div class="perfil-avatar-big">👤</div>
       <div class="perfil-header-info">
         <div class="perfil-username retro-text">${_nombreMostrado(est)}</div>
-        <div class="perfil-sub">Explorador del Modelo Estándar · Etapa ${etapaMax}</div>
+        <div class="perfil-sub">Modelo Estándar · Etapa ${etapaMax}</div>
       </div>
-      <button class="perfil-close" onclick="cerrarPerfil()">✕</button>
+      <button class="perfil-close" onclick="cerrarPerfil()">✕ Cerrar</button>
     </div>
 
     <div class="perfil-section">${_vistaCuenta()}${_avisoSincronizacion()}</div>
