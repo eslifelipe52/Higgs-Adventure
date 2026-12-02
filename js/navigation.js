@@ -82,7 +82,12 @@ function aplicarRuta() {
   /* #minijuego/<id> → Modelo Estándar de fondo + el juego abierto */
   const mj = ruta.match(/^minijuego\/([a-z0-9-]+)$/);
   if (mj) {
-    pintarPantalla('me');
+    const real = pintarPantalla('me');
+    if (real !== 'me') {
+      /* Redirigido (la introducción sigue pendiente): se corrige la URL */
+      ponerHash(RUTAS[real] || RUTAS.home);
+      return;
+    }
     if (!abrirMinijuego(mj[1])) {
       /* Enlace viejo o minijuego que ya no existe */
       pintarPantalla('home');
@@ -98,10 +103,15 @@ function aplicarRuta() {
     ponerHash(RUTAS.home);
     return;
   }
-  if (!pintarPantalla(nombre)) {
+
+  const real = pintarPantalla(nombre);
+  if (!real) {
     /* Pantalla bloqueada (el Higgs antes de la Etapa 4) */
     pintarPantalla('home');
     ponerHash(RUTAS.home);
+  } else if (real !== nombre) {
+    /* Redirigida (introducción pendiente): la URL refleja lo que se ve */
+    ponerHash(RUTAS[real] || RUTAS.home);
   }
 }
 
@@ -129,6 +139,17 @@ function pintarPantalla(name) {
     return false;
   }
 
+  /* ── Puerta de la introducción ──
+     El Modelo Estándar no se abre hasta que se ha visto la introducción:
+     es la primera etapa y prepara al alumno para lo que viene después. */
+  if (name === 'me' && typeof introCompletada === 'function' && !introCompletada()) {
+    Progreso.avisar(
+      '🔒 Primero completa la introducción: son unos minutos y te prepara ' +
+      'para entender el Modelo Estándar.'
+    );
+    name = 'intro';
+  }
+
   document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
 
@@ -154,15 +175,16 @@ function pintarPantalla(name) {
 
   expandedProp = null;
   refrescarUIProgreso();
-  return true;
+  return name;   /* la pintada de verdad, que puede ser distinta si hubo redirección */
 }
 
 /* ── showScreen(name) ──
    Igual que pintarPantalla(), pero además deja la dirección de la URL
    apuntando a esa pantalla. Es la que usa el resto del proyecto. */
 function showScreen(name) {
-  if (!pintarPantalla(name)) return;
-  if (RUTAS[name]) ponerHash(RUTAS[name]);
+  const real = pintarPantalla(name);
+  if (!real) return;
+  if (RUTAS[real]) ponerHash(RUTAS[real]);
 }
 
 /* ── refrescarUIProgreso() ──

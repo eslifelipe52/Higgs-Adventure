@@ -789,6 +789,19 @@ titulo('M. Direcciones de cada pantalla (#hash)');
     if (!/marcarMinijuego\s*\(/.test(src)) return 'iniciarJuego() no marca la ruta';
     return true;
   });
+
+  probar('El Modelo Estándar exige completar la introducción', () => {
+    const nav   = leer('js/navigation.js');
+    const intro = leer('js/intro.js');
+    if (!/function introCompletada\s*\(/.test(intro)) return 'intro.js no define introCompletada()';
+    if (!/higgs_intro_completada/.test(intro)) return 'la marca no se guarda en el navegador';
+    if (!/function terminarIntro\s*\(/.test(intro)) return 'falta terminarIntro() para el último paso';
+    if (!/onclick="terminarIntro\(\)"/.test(intro)) return 'el último paso no usa terminarIntro()';
+    if (!/name === 'me'[^\n]*introCompletada\(\)/.test(nav)) {
+      return 'navigation.js no comprueba la introducción al abrir el Modelo Estándar';
+    }
+    return true;
+  });
 }
 
 /* ════════════════════════════════════════

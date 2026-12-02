@@ -11,6 +11,21 @@
    - Soporte para campo `list` (lista con viñetas)
    ══════════════════════════════════════════ */
 
+/* ── ¿Ha terminado el alumno la introducción? ──
+   Se guarda en el navegador: basta con verla una vez. Mientras no esté
+   marcada, navigation.js no deja entrar al Modelo Estándar. */
+const CLAVE_INTRO = 'higgs_intro_completada';
+
+function introCompletada() {
+  try { return localStorage.getItem(CLAVE_INTRO) === '1'; } catch (e) { return false; }
+}
+
+/* Botón «Explorar el ME» del último paso: marca y entra */
+function terminarIntro() {
+  try { localStorage.setItem(CLAVE_INTRO, '1'); } catch (e) {}
+  showScreen('me');
+}
+
 function renderIntroStep(step) {
   introStep = step;
   const data  = INTRO_STEPS[step];
@@ -47,7 +62,7 @@ function renderIntroStep(step) {
   if (data.clickable) {
     forwardBtn = ''; // el clic en la imagen avanza
   } else if (data.last) {
-    forwardBtn = `<button class="nav-step-btn next-step-btn" onclick="showScreen('me')">Explorar el ME →</button>`;
+    forwardBtn = `<button class="nav-step-btn next-step-btn" onclick="terminarIntro()">Explorar el ME →</button>`;
   } else {
     forwardBtn = `<button class="nav-step-btn next-step-btn" onclick="renderIntroStep(${step + 1})">Siguiente →</button>`;
   }
