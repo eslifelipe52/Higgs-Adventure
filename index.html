@@ -103,11 +103,14 @@
 
   <!-- ── PANTALLA: DETALLE DE PARTÍCULA ── -->
   <div class="screen" id="screen-detail">
-    <div class="detail-sidebar">
-      <button class="sidebar-btn" onclick="showScreen('me')" title="Volver al ME">←</button>
-      <button class="sidebar-btn" onclick="showScreen('me')" title="Modelo Estándar">⊞</button>
+    <!-- La ficha va dentro de una ventana centrada (ver css/detail.css) -->
+    <div class="detail-window">
+      <div class="detail-sidebar">
+        <button class="sidebar-btn" onclick="showScreen('me')" title="Volver al ME">←</button>
+        <button class="sidebar-btn" onclick="showScreen('me')" title="Modelo Estándar">⊞</button>
+      </div>
+      <div class="detail-main" id="detail-main"></div>
     </div>
-    <div class="detail-main" id="detail-main"></div>
   </div>
 
   <!-- ── PANTALLA: HIGGS ── -->
