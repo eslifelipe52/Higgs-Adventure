@@ -23,12 +23,25 @@
 #sphere-wrap:hover {
   filter: drop-shadow(0 0 36px rgba(100,180,255,0.45));
 }
-#sphere-canvas { display: block; }
+/* El átomo crece con la pantalla pero sin pasarse: así en ventanas bajas el
+   botón de empezar sigue entrando. El lienzo se dibuja siempre a 380 y aquí
+   solo se muestra a un tamaño u otro (reducir no pierde nitidez). */
+#sphere-canvas {
+  display: block;
+  width: min(380px, 40vh);
+  height: min(380px, 40vh);
+}
 
 /* ── Pantalla home ── */
 #screen-home {
   flex-direction: column;
-  align-items: center; justify-content: center; text-align: center;
+  align-items: center;
+  /* "safe center": centra cuando cabe y, si no, alinea arriba para que se
+     pueda desplazar hasta el botón (con "center" a secas se recortaba). */
+  justify-content: safe center;
+  text-align: center;
+  padding: 14px 0 22px;
+  overflow-y: auto;
   background: radial-gradient(ellipse at 50% 60%, rgba(0,60,100,0.25) 0%, transparent 70%);
 }
 

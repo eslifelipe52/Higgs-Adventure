@@ -10,7 +10,17 @@
 (function initAtom() {
   const canvas = document.getElementById('sphere-canvas');
   const ctx    = canvas.getContext('2d');
-  const W = 300, H = 300, CX = 150, CY = 150;
+
+  /* Todo el dibujo está pensado en un espacio de 300×300. Para que el átomo
+     se vea más grande sin que salga borroso, se aumenta la resolución real
+     del lienzo y se escala el contexto, en lugar de estirar la imagen. */
+  const BASE = 300;
+  const LADO = 380;
+  canvas.width  = LADO;
+  canvas.height = LADO;
+  ctx.scale(LADO / BASE, LADO / BASE);
+
+  const W = BASE, H = BASE, CX = BASE / 2, CY = BASE / 2;
 
   let t     = 0;
   let hover = false;
@@ -180,8 +190,10 @@
   canvas.addEventListener('mousemove', e => {
     hover = true;
     const r = canvas.getBoundingClientRect();
-    mouseX = e.clientX - r.left;
-    mouseY = e.clientY - r.top;
+    /* El ratón llega en píxeles de pantalla; el dibujo está en espacio 300 */
+    const k = W / r.width;
+    mouseX = (e.clientX - r.left) * k;
+    mouseY = (e.clientY - r.top)  * k;
   });
   canvas.addEventListener('mouseleave', () => { hover = false; });
 
