@@ -32,6 +32,8 @@ function showDetail(p, type) {
 
     <p class="detail-desc fade-in">${p.desc}</p>
 
+    ${_bloqueMeta(p)}
+
     <div class="props-title">Propiedades fundamentales — haz clic para aprender más</div>
     <div class="props-grid fade-in">
       ${propKeys.map(k => `
@@ -47,6 +49,25 @@ function showDetail(p, type) {
   `;
 
   showScreen('detail');
+}
+
+/* Ficha técnica de la partícula: vida media, interacciones y antipartícula.
+   Solo pinta los campos que existan, para que una partícula sin datos
+   nuevos siga funcionando igual. */
+function _bloqueMeta(p) {
+  const items = [
+    { k: 'vida',          label: 'Vida media' },
+    { k: 'interacciones', label: 'Interacciones' },
+    { k: 'anti',          label: 'Antipartícula' }
+  ].filter(i => p[i.k]);
+
+  if (!items.length) return '';
+
+  return `<div class="detail-meta fade-in">` + items.map(i => `
+      <div class="detail-meta-item">
+        <div class="detail-meta-label">${i.label}</div>
+        <div class="detail-meta-value">${p[i.k]}</div>
+      </div>`).join('') + `</div>`;
 }
 
 /* Construye el botón de minijuego si existe uno para esta propiedad */

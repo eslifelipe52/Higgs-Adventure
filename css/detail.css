@@ -93,7 +93,25 @@
 .badge-boson     { background: rgba(124,77,255,0.1); color: var(--boson); border: 1px solid rgba(124,77,255,0.28); }
 .badge-higgs-cell{ background: rgba(255,215,64,0.1); color: var(--gold);  border: 1px solid rgba(255,215,64,0.28); }
 
-.detail-desc { font-size: 15.5px; color: var(--text2); line-height: 1.75; margin-bottom: 24px; }
+.detail-desc { font-size: 15.5px; color: var(--text2); line-height: 1.75; margin-bottom: 18px; }
+
+/* ── Ficha técnica: vida media, interacciones y antipartícula ── */
+.detail-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 10px; margin-bottom: 22px;
+}
+.detail-meta-item {
+  background: rgba(8,18,36,0.75);
+  border: 1px solid rgba(0,229,255,0.12);
+  border-radius: 9px; padding: 9px 13px;
+}
+.detail-meta-label {
+  font-family: 'Orbitron', monospace;
+  font-size: 12px; letter-spacing: 1px; text-transform: uppercase;
+  color: var(--text2); margin-bottom: 5px;
+}
+.detail-meta-value { font-size: 13.5px; color: var(--text); line-height: 1.45; }
 
 /* ── Propiedades ── */
 .props-title {
