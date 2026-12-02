@@ -382,7 +382,8 @@
 }
 .prop-juego-label {
   font-family: 'Press Start 2P', monospace;
-  font-size: 12px; color: var(--accent); letter-spacing: 1px;
+  /* Amarillo: invita a pulsar la tarjeta del minijuego */
+  font-size: 12px; color: var(--gold); letter-spacing: 1px;
 }
 .prop-juego-nombre {
   font-size: 13px; color: var(--text2);

@@ -125,10 +125,14 @@
 
 /* ── Hint parpadeante ── */
 .intro-hint {
-  font-size: 16px; color: var(--accent); opacity: 0.7;
+  /* Amarillo: es la pista de que la imagen se puede pulsar */
+  font-size: 16px; color: var(--gold); opacity: 0.9;
   animation: blink 1.5s ease-in-out infinite;
   margin-bottom: 8px;
 }
+
+/* Pista de "haz clic" dentro del texto: mismo amarillo que las demás */
+.intro-desc .pista-clic { color: var(--gold); font-weight: 700; }
 
 /* ── Dots de progreso ── */
 .progress-dots { display: flex; gap: 7px; margin-bottom: 20px; flex-wrap: wrap; justify-content: center; }

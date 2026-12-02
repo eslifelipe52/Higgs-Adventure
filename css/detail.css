@@ -98,7 +98,8 @@
 /* ── Propiedades ── */
 .props-title {
   font-family: 'Orbitron', monospace; font-size: 12px;
-  letter-spacing: 2px; color: var(--text2); text-transform: uppercase; margin-bottom: 14px;
+  /* Amarillo: es una pista de que las tarjetas de abajo se pueden pulsar */
+  letter-spacing: 2px; color: var(--gold); text-transform: uppercase; margin-bottom: 14px;
 }
 .props-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 8px; }
 
@@ -126,7 +127,7 @@
 .prop-value.boson-c     { color: var(--boson); }
 .prop-value.higgs-cell-c{ color: var(--gold); }
 
-.prop-click-hint { font-size: 12px; color: var(--accent); opacity: 0.55; margin-top: 4px; }
+.prop-click-hint { font-size: 12px; color: var(--gold); opacity: 0.85; margin-top: 4px; }
 
 /* ── Panel expandible de explicación ── */
 .prop-expand {

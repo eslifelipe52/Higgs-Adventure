@@ -61,7 +61,7 @@ const INTRO_STEPS = [
     img: 'assets/manzana.png', anim: 'float', clickable: true,
     level: 'Escala macroscópica — ~10 cm',
     title: 'El mundo que conocemos',
-    desc: 'Todo en tu vida cotidiana está hecho de materia: esta manzana, tu cuerpo, el agua, el aire. Pero si pudieras ampliarla infinitamente, ¿qué encontrarías en su interior? Los griegos ya se preguntaban si la materia podía dividirse indefinidamente. <strong>Haz clic en la manzana para explorar su interior.</strong>',
+    desc: 'Todo en tu vida cotidiana está hecho de materia: esta manzana, tu cuerpo, el agua, el aire. Pero si pudieras ampliarla infinitamente, ¿qué encontrarías en su interior? Los griegos ya se preguntaban si la materia podía dividirse indefinidamente. <strong class="pista-clic">Haz clic en la manzana para explorar su interior.</strong>',
     hint: '← Haz clic en la manzana'
   },
   {
