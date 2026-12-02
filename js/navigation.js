@@ -193,6 +193,7 @@ function showScreen(name) {
    jugador supera un módulo (ver js/progreso.js). */
 function refrescarUIProgreso() {
   const higgsAbierto = Progreso.etapaDesbloqueada(4);
+  const introHecha   = (typeof introCompletada === 'function') ? introCompletada() : true;
 
   const btnHiggs = document.getElementById('btn-higgs');
   if (btnHiggs) {
@@ -200,6 +201,16 @@ function refrescarUIProgreso() {
     btnHiggs.title = higgsAbierto
       ? 'Bosón de Higgs'
       : '🔒 Se desbloquea en la Etapa 4 · Bosón de Higgs';
+  }
+
+  /* El Modelo Estándar se ve apagado mientras no se termine la introducción,
+     igual que el módulo de Higgs cuando aún está cerrado. */
+  const btnMe = document.getElementById('btn-me');
+  if (btnMe) {
+    btnMe.classList.toggle('locked-btn', !introHecha);
+    btnMe.title = introHecha
+      ? 'Modelo Estándar'
+      : '🔒 Completa primero la introducción';
   }
 
   /* El banner solo se refresca si el grid del ME ya existe */
