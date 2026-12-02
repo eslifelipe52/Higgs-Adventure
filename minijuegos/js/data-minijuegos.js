@@ -54,7 +54,7 @@ const MINIJUEGOS_DATA = [
         nombre: 'Carga Eléctrica',
         asset: 'minijuegos/assets/cargaelectrica.png',
         propKey: 'charge',
-        desc: 'La carga como etiqueta de comportamiento. Etapa 1: fuerzas de atracción y repulsión, el cable mágico y el generador de ondas. Etapa 2: electrodinámica cuántica (fotón virtual, onda y fotón, familias). Etapa 3: el enjambre electromagnético.',
+        desc: 'Todo lo que se atrae o se repele lo hace por su carga eléctrica. Arrastra cargas, enciende el cable y descubre cómo nacen los campos y las ondas que hacen funcionar tu móvil. ¡Pon a prueba tu intuición!',
         disponible: true
       },
       {
@@ -62,7 +62,7 @@ const MINIJUEGOS_DATA = [
         nombre: 'Espín',
         asset: 'minijuegos/assets/spin.png',
         propKey: 'spin',
-        desc: 'El espín es el momento angular intrínseco de las partículas. Etapa 1: la brújula cuántica, el experimento de Stern-Gerlach, el principio de exclusión de Pauli y el momento magnético. Después: la familia del espín 1/2, helicidad y el espín de los bosones gauge.',
+        desc: 'Las partículas parecen girar sobre sí mismas sin girar de verdad: eso es el espín. Compruébalo con brújulas, imanes y el experimento que hizo temblar a la física clásica. ¡Descubre por qué dos electrones no caben en el mismo estado!',
         disponible: true
       },
       {
@@ -70,7 +70,7 @@ const MINIJUEGOS_DATA = [
         nombre: 'Masa',
         asset: 'minijuegos/assets/masa.png',
         propKey: 'mass',
-        desc: 'Etapa 1: calcula la fuerza necesaria para mover cada objeto (F = m·2d/t²) y descubre qué es la inercia. Etapa 2: inyecta energía en un acelerador y observa cómo evoluciona E² = (mc²)² + (pc)². Etapa 3: resuelve el puzle de decaimiento energético.',
+        desc: '¿Cuánta fuerza hace falta para mover una pluma? ¿Y una jirafa? Calcula, lanza y comprueba por qué los objetos se resisten a moverse… y de dónde sale realmente su masa. ¡A ver si aciertas la fuerza exacta!',
         disponible: true
       }
     ]
@@ -92,7 +92,7 @@ const MINIJUEGOS_DATA = [
         nombre: 'Decaimiento',
         asset: 'minijuegos/assets/desintegracion.png',
         propKey: null,
-        desc: 'Las partículas inestables de las generaciones superiores se desintegran en otras más ligeras. Repasa las leyes de conservación, elige el canal de decaimiento correcto, distingue un espectro continuo de uno monoenergético y ordena las partículas por vida media.',
+        desc: 'Las partículas más pesadas no duran: se rompen en otras más ligeras en fracciones de segundo. Elige el canal correcto, lee los espectros y ordena las vidas medias. ¡Juega a ser detective de partículas inestables!',
         disponible: true
       },
       {
@@ -100,7 +100,7 @@ const MINIJUEGOS_DATA = [
         nombre: 'Rayos Cósmicos',
         asset: 'minijuegos/assets/muon.png',
         propKey: null,
-        desc: 'Un protón cósmico choca con la atmósfera y desata una cascada de partículas secundarias. Sigue el primer impacto hadrónico, la cascada electromagnética, la componente muónica (con dilatación temporal) y los neutrinos que escapan, y opera tu propio detector.',
+        desc: 'Un protón llega del espacio a casi la velocidad de la luz y estalla contra la atmósfera. Sigue la cascada de partículas que desata y opera tu propio detector. ¡Verás cómo el tiempo se estira a esa velocidad!',
         disponible: true
       }
     ]
@@ -122,7 +122,7 @@ const MINIJUEGOS_DATA = [
         nombre: 'Fotón',
         asset: 'minijuegos/assets/foton.png',
         propKey: null,
-        desc: 'Construye diagramas de Feynman de QED: emisión de fotones, dispersión entre partículas cargadas, aniquilación e⁻e⁺ y creación de pares. 6 niveles progresivos con Modo Detective y Modo Desafío.',
+        desc: 'La luz está hecha de fotones, los mensajeros del electromagnetismo. Dibuja sus diagramas, aniquila pares y caza lo que parece imposible. ¡6 niveles con modos Detective y Desafío!',
         disponible: true
       },
       {
