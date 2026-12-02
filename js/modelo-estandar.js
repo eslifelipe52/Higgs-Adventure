@@ -136,9 +136,18 @@ function renderBloqueoBanner() {
   banner.innerHTML = `
     <span>
       <strong>Etapa ${sig} · ${Progreso.ETAPAS[sig].nombre}</strong> bloqueada —
-      supera los minijuegos de la Etapa ${info.etapa}:
+      así van los minijuegos de la Etapa ${info.etapa}
+      (se abre al superar el mínimo de cada uno):
       ${faltan.length
-        ? faltan.map(j => `${_nombreJuegoBanner(j.id)} (${j.hechos}/${j.requeridos})`).join(' · ')
+        ? faltan.map(j => {
+            /* Mismas cifras y unidades que el perfil: contenido real del
+               minijuego, no el umbral para desbloquear. El umbral queda en
+               el tooltip. */
+            const c = Progreso.contenido(j.id);
+            const hechos = Math.min(j.hechos, c.total);
+            return `<span title="Se abre al superar ${j.requeridos}">` +
+                   `${_nombreJuegoBanner(j.id)} (${hechos}/${c.total} ${c.unidad})</span>`;
+          }).join(' · ')
         : 'todo listo'}
     </span>
     <button onclick="abrirHub(${info.etapa === 1 ? "'propiedades'" : info.etapa === 2 ? "'generaciones'" : info.etapa === 3 ? "'interacciones'" : "'higgs-juegos'"})">
