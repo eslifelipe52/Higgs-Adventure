@@ -24,8 +24,8 @@ function initMinijuegos() {
 
 /* ════════════════════════════════════════════
    BOTÓN ARCADE FLOTANTE
-   Aparece en la esquina inferior izquierda
-   de la pantalla del Modelo Estándar.
+   Aparece en la esquina superior derecha de la
+   pantalla del Modelo Estándar, bajo la barra.
    ════════════════════════════════════════════ */
 function crearArcadeBtn() {
   const btn = document.createElement('div');
