@@ -229,13 +229,49 @@ const FY_LOGROS = [
 ];
 
 /* ════════════════════════════════════════════
+   PARTÍCULA O ANTIPARTÍCULA, SEGÚN LA DIRECCIÓN
+   Convención de Feynman: el tiempo va hacia ARRIBA y el espacio hacia la
+   derecha. Una línea cuya flecha apunta hacia arriba avanza en el tiempo
+   (partícula); si apunta hacia abajo, retrocede en el tiempo, y eso es una
+   antipartícula. El bloque elegido solo decide la familia (electrón, muón…)
+   y sirve de desempate cuando la línea es casi horizontal. */
+const FY_PAR = {
+  'e-': 'e+', 'e+': 'e-',
+  'mu-': 'mu+', 'mu+': 'mu-'
+};
+
+function fyIdentidad(seg) {
+  const b = FY.BLOQUES[seg.tipo];
+  if (!b) return seg.tipo;
+  const esFermion = (b.tipo === 'fermion' || b.tipo === 'antiferm');
+  if (!esFermion) return seg.tipo;
+
+  const dx = seg.x2 - seg.x1;
+  const dy = seg.y2 - seg.y1;
+
+  /* Casi horizontal: no hay dirección temporal clara, manda el bloque */
+  if (Math.abs(dy) <= Math.abs(dx) * 0.35) return seg.tipo;
+
+  /* En pantalla +y es hacia abajo; hacia arriba = avanza en el tiempo */
+  const avanzaEnElTiempo = dy < 0;
+  const esAntiPorBloque  = (seg.tipo === 'e+' || seg.tipo === 'mu+');
+  if (avanzaEnElTiempo === !esAntiPorBloque) return seg.tipo;
+  return FY_PAR[seg.tipo] || seg.tipo;
+}
+
+/* Bloque que corresponde a la identidad efectiva (para color y etiqueta) */
+function fyBloqueEfectivo(seg) {
+  return FY.BLOQUES[fyIdentidad(seg)] || FY.BLOQUES[seg.tipo];
+}
+
+/* ════════════════════════════════════════════
    VALIDADORES
    ════════════════════════════════════════════ */
 function fyContarTipo(segs, tipo) {
-  return segs.filter(s => s.tipo === tipo).length;
+  return segs.filter(s => fyIdentidad(s) === tipo).length;
 }
 function fyTieneConexion(segs, tipo) {
-  return segs.some(s => s.tipo === tipo);
+  return segs.some(s => fyIdentidad(s) === tipo);
 }
 /* ── Nodos del diagrama ──
    El vértice ya no se coloca como bloque: nace donde se juntan tres o más
@@ -364,6 +400,8 @@ function crearPantallaFoton() {
           <div class="fy-leyenda-item">⚫ Arrastra el <b>centro</b> para mover</div>
           <div class="fy-leyenda-item">🔗 Acerca extremos para <b>conectar</b></div>
           <div class="fy-leyenda-item">🟡 Donde se juntan <b>tres extremos</b> nace un vértice</div>
+          <div class="fy-leyenda-item">⏱ <b>Tiempo</b> ↑ · <b>espacio</b> →</div>
+          <div class="fy-leyenda-item">⬆ <b>partícula</b> · ⬇ <b>antipartícula</b></div>
           <div class="fy-leyenda-item">❌ <b>Doble clic</b> sobre segmento para borrar</div>
         </div>
         <div class="fy-nav-btns">
@@ -533,6 +571,9 @@ function fyDibujar() {
   for(let x=0;x<W;x+=40){ctx.beginPath();ctx.moveTo(x,0);ctx.lineTo(x,H);ctx.stroke();}
   for(let y=0;y<H;y+=40){ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke();}
 
+  /* Ejes: el tiempo va hacia arriba y el espacio hacia la derecha */
+  fyDibujarEjes(ctx, W, H);
+
   /* Snap guides */
   fyDibujarSnaps(ctx);
 
@@ -545,8 +586,37 @@ function fyDibujar() {
   fyState.segs.forEach(s => fyDibujarHandles(ctx, s));
 }
 
-/* Dibuja un aro dorado en cada punto donde se juntan 3+ extremos */
-function fyDibujarNodos(ctx) {
+/* ── Ejes del diagrama ──
+   Convención de Feynman: el tiempo corre hacia arriba y el espacio hacia la
+   derecha. Sirve de referencia para leer en qué sentido va cada flecha. */
+function fyDibujarEjes(ctx, W, H) {
+  const x0 = 56, y0 = H - 46;
+  const tinta = 'rgba(255,255,255,0.20)';
+
+  ctx.save();
+  ctx.strokeStyle = tinta; ctx.fillStyle = tinta; ctx.lineWidth = 1.5;
+
+  /* Eje vertical: tiempo */
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x0, 30); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(x0, 20); ctx.lineTo(x0 - 6, 34); ctx.lineTo(x0 + 6, 34);
+  ctx.closePath(); ctx.fill();
+
+  /* Eje horizontal: espacio */
+  ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(W - 28, y0); ctx.stroke();
+  ctx.beginPath();
+  ctx.moveTo(W - 18, y0); ctx.lineTo(W - 32, y0 - 6); ctx.lineTo(W - 32, y0 + 6);
+  ctx.closePath(); ctx.fill();
+
+  /* Etiquetas */
+  ctx.font = '11px "Orbitron", monospace';
+  ctx.fillText('TIEMPO', x0, 46);
+  ctx.fillText('ESPACIO', x0 + 8, y0 + 16);
+
+  ctx.restore();
+}
+
+/* Dibuja un aro dorado en cada punto donde se juntan 3+ extremos */function fyDibujarNodos(ctx) {
   const puntos = new Map();
   fyState.segs.forEach(s => {
     const info = FY.BLOQUES[s.tipo];
@@ -596,7 +666,9 @@ function fyDibujarSnaps(ctx) {
 }
 
 function fyDibujarSeg(ctx, s) {
-  const b   = FY.BLOQUES[s.tipo];
+  /* El color y la etiqueta salen de la identidad efectiva: una línea puede
+     estar dibujada hacia atrás en el tiempo y entonces es la antipartícula. */
+  const b   = fyBloqueEfectivo(s);
   if (!b) return;
   const col = FY.COLOR[b.colorKey];
 
@@ -630,16 +702,17 @@ function fyDibujarSeg(ctx, s) {
     ctx.restore(); return;
   }
 
-  /* ── Fermión / quark / núcleo: línea con flecha ── */
-  const isAnti = b.tipo === 'antiferm';
+  /* ── Fermión / quark / núcleo: línea con flecha ──
+     La flecha apunta siempre en el sentido de avance en el tiempo: hacia
+     arriba si la partícula va hacia el futuro, hacia abajo si es una
+     antipartícula (retrocede en el tiempo). */
 
   /* Línea principal */
   ctx.beginPath(); ctx.moveTo(s.x1,s.y1); ctx.lineTo(s.x2,s.y2); ctx.stroke();
 
   /* Flecha en el centro */
   const mx = (s.x1+s.x2)/2, my = (s.y1+s.y2)/2;
-  const ang = isAnti ? Math.atan2(s.y1-s.y2, s.x1-s.x2)
-                     : Math.atan2(dy,dx);
+  const ang = Math.atan2(dy, dx);
   fyDibujarFlecha(ctx, mx, my, ang, col, 10);
 
   /* Etiqueta a la mitad */
