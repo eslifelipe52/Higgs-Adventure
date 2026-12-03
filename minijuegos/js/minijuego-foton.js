@@ -67,11 +67,11 @@ const WAVE_FREQ   = 0.22; /* frecuencia onda fotón */
 const FY_NIVELES = [
   {
     id:1, titulo:'La Emisión Básica',
-    intro:'Construye un vértice electromagnético: una partícula cargada emite o absorbe un fotón. Arrastra los bloques al canvas y conecta sus extremos.',
-    bloquesDisp:['e-','e+','y','vtx'],
+    intro:'Construye un vértice electromagnético: una partícula cargada emite o absorbe un fotón. Arrastra los bloques y junta tres extremos en un punto: ahí nace el vértice.',
+    bloquesDisp:['e-','e+','y'],
     ejercicios:[
       { id:'1.1', consigna:'Un electrón en movimiento emite un fotón y continúa su camino.',
-        pista:'Necesitas: 2 líneas e⁻ (entrante y saliente) + 1 fotón γ + 1 vértice ⚫. Conecta los tres al mismo vértice.',
+        pista:'Necesitas DOS líneas de e⁻ (una entrante y una saliente) y un fotón γ. Acerca sus tres extremos hasta que se junten: el vértice aparece solo.',
         validacion: g=>fyVal_emision(g,'e-','y'),
         explicacion:'Vértice EM fundamental: una partícula cargada cambia de momento emitiendo un fotón, pero conserva su identidad.', dificultad:'facil' },
       { id:'1.2', consigna:'Un positrón emite un fotón.',
@@ -87,10 +87,10 @@ const FY_NIVELES = [
   {
     id:2, titulo:'Intercambio de Fotón Virtual',
     intro:'Dos partículas cargadas se intercambian un fotón virtual que media la fuerza electromagnética entre ellas.',
-    bloquesDisp:['e-','e+','yv','vtx','N'],
+    bloquesDisp:['e-','e+','yv','N'],
     ejercicios:[
       { id:'2.1', consigna:'Dos electrones se repelen mediante un fotón virtual.',
-        pista:'Dos vértices ⚫, cada uno conectado a un e⁻ entrante y saliente. El fotón virtual γᵥ conecta ambos vértices.',
+        pista:'Cada electrón necesita su propio punto de unión: dos líneas de e⁻ más un extremo del fotón virtual. Junta los tres extremos de cada lado.',
         validacion: g=>fyVal_dispersion(g,['e-','e-'],'yv'),
         explicacion:'La repulsión EM es un intercambio de fotón virtual. El fotón existe solo un instante y no puede detectarse.', dificultad:'intermedio' },
       { id:'2.2', consigna:'Un electrón y un positrón se atraen electromagnéticamente.',
@@ -106,14 +106,14 @@ const FY_NIVELES = [
   {
     id:3, titulo:'Aniquilación y Creación de Pares',
     intro:'Materia y energía son intercambiables (E=mc²). Un par puede convertirse en fotones y fotones pueden crear materia.',
-    bloquesDisp:['e-','e+','y','yv','vtx','N'],
+    bloquesDisp:['e-','e+','y','yv','N'],
     ejercicios:[
       { id:'3.1', consigna:'¡TRAMPA! e⁻ + e⁺ producen UN solo fotón. ¿Funciona?',
         pista:'Construye el diagrama y pulsa Verificar. La física tiene algo que decirte.',
         validacion: g=>({ok:false, msg:'¡Un solo fotón no puede conservar energía Y momento simultáneamente! La naturaleza exige al menos DOS fotones. Corrige el diagrama.'}),
         explicacion:'Las leyes de conservación son inflexibles: con un solo fotón es imposible satisfacer ambas a la vez.', dificultad:'intermedio', esTrampa:true },
       { id:'3.2', consigna:'Corrige: la aniquilación e⁻e⁺ produce DOS fotones.',
-        pista:'Dos vértices, cada uno emite un fotón γ. El e⁻ y e⁺ se conectan a los vértices.',
+        pista:'Dos puntos de unión, cada uno con dos líneas de partícula y un fotón γ.',
         validacion: g=>fyVal_aniquilacion(g,['e-','e+'],['y','y']),
         explicacion:'Dos fotones en direcciones opuestas conservan energía y momento. Base del PET médico.', dificultad:'intermedio' },
       { id:'3.3', consigna:'Un rayo gamma crea un par e⁻e⁺ cerca de un núcleo.',
@@ -125,14 +125,14 @@ const FY_NIVELES = [
   {
     id:4, titulo:'El Zoológico de Partículas',
     intro:'El fotón se acopla igual a cualquier partícula cargada: electrones, muones, quarks. La QED es universal.',
-    bloquesDisp:['e-','e+','mu-','mu+','u','d','s','c','y','yv','vtx'],
+    bloquesDisp:['e-','e+','mu-','mu+','u','d','s','c','y','yv'],
     ejercicios:[
       { id:'4.1', consigna:'Un muón emite un fotón.',
         pista:'Igual que 1.1 pero con μ⁻.',
         validacion: g=>fyVal_emision(g,'mu-','y'),
         explicacion:'El fotón se acopla igual a electrones y muones. Universalidad de la QED.', dificultad:'facil' },
       { id:'4.2', consigna:'Un quark up y un quark down intercambian un fotón virtual.',
-        pista:'Dos vértices, uno con u y otro con d, conectados por γᵥ.',
+        pista:'Dos puntos de unión: uno con u y otro con d, unidos por el fotón virtual γᵥ.',
         validacion: g=>fyVal_dispersion(g,['u','d'],'yv'),
         explicacion:'Los quarks tienen carga fraccionaria pero sienten el electromagnetismo.', dificultad:'intermedio' },
       { id:'4.3', consigna:'Dispersión electrón-quark up: así se sondea el interior del protón.',
@@ -203,7 +203,7 @@ const FY_NIVELES = [
   {
     id:6, titulo:'Modo Desafío',
     intro:'10 consignas aleatorias. Todos los bloques disponibles. Demuestra tu maestría en QED.',
-    bloquesDisp:['e-','e+','mu-','mu+','u','d','s','c','y','yv','vtx','N'],
+    bloquesDisp:['e-','e+','mu-','mu+','u','d','s','c','y','yv','N'],
     esDesafio:true, puntuado:true, ejercicios:[]
   }
 ];
@@ -237,29 +237,43 @@ function fyContarTipo(segs, tipo) {
 function fyTieneConexion(segs, tipo) {
   return segs.some(s => s.tipo === tipo);
 }
-function fyContarVertices(segs) {
-  return segs.filter(s => s.tipo === 'vtx').length;
+/* ── Nodos del diagrama ──
+   El vértice ya no se coloca como bloque: nace donde se juntan tres o más
+   extremos de línea. Como el auto-snap deja los extremos en el mismo punto,
+   basta con agrupar las coordenadas y contar cuántos caen en cada sitio. */
+function fyContarNodos(segs) {
+  const puntos = new Map();
+  segs.forEach(s => {
+    const info = FY.BLOQUES[s.tipo];
+    if (info && info.tipo === 'vertex') return;   /* bloques antiguos */
+    /* Se agrupa en celdas de 4 px para tolerar extremos casi pegados */
+    [[s.x1, s.y1], [s.x2, s.y2]].forEach(([x, y]) => {
+      const k = Math.round(x / 4) + ',' + Math.round(y / 4);
+      puntos.set(k, (puntos.get(k) || 0) + 1);
+    });
+  });
+  let nodos = 0;
+  puntos.forEach(n => { if (n >= 3) nodos++; });
+  return nodos;
 }
 
 function fyVal_emision(g, particula, boson) {
   if (!g || !g.segs) return {ok:false, msg:'Diagrama vacío. Añade bloques.'};
   const segs = g.segs;
-  if (fyContarVertices(segs) < 1)
-    return {ok:false, msg:'Falta el vértice EM ⚫. Es el punto central del diagrama.'};
+  if (fyContarNodos(segs) < 1)
+    return {ok:false, msg:'Falta el vértice: junta tres extremos en un mismo punto (dos líneas de partícula y el fotón).'};
   if (fyContarTipo(segs, particula) < 2)
     return {ok:false, msg:`Necesitas DOS líneas de ${FY.BLOQUES[particula]?.label}: una entrante y una saliente.`};
   if (!fyTieneConexion(segs, boson) && !fyTieneConexion(segs, 'yv'))
     return {ok:false, msg:'Falta el fotón γ conectado al vértice.'};
-  if (!fyVerificarConexionVertice(segs))
-    return {ok:false, msg:'Los extremos no están conectados al vértice. Acerca los extremos hasta que se unan (círculo gris).'};
   return {ok:true, msg:`¡Correcto! Vértice EM construido.`};
 }
 
 function fyVal_dispersion(g, particulas, boson) {
   if (!g || !g.segs) return {ok:false, msg:'Diagrama vacío.'};
   const segs = g.segs;
-  if (fyContarVertices(segs) < 2)
-    return {ok:false, msg:'Necesitas DOS vértices ⚫, uno para cada partícula.'};
+  if (fyContarNodos(segs) < 2)
+    return {ok:false, msg:'Necesitas DOS puntos donde se junten tres extremos, uno por cada partícula.'};
   if (!fyTieneConexion(segs, boson) && !fyTieneConexion(segs, 'yv') && !fyTieneConexion(segs, 'y'))
     return {ok:false, msg:'Falta el fotón virtual γᵥ que conecta los dos vértices.'};
   for (const p of particulas) {
@@ -275,8 +289,8 @@ function fyVal_dispersion(g, particulas, boson) {
 function fyVal_aniquilacion(g, entrada, salida) {
   if (!g || !g.segs) return {ok:false, msg:'Diagrama vacío.'};
   const segs = g.segs;
-  if (fyContarVertices(segs) < 2)
-    return {ok:false, msg:'La aniquilación requiere al menos dos vértices.'};
+  if (fyContarNodos(segs) < 2)
+    return {ok:false, msg:'La aniquilación requiere al menos dos puntos de unión.'};
   const nFot = fyContarTipo(segs,'y') + fyContarTipo(segs,'yv');
   if (nFot < 2)
     return {ok:false, msg:'¡Se necesitan DOS fotones para conservar energía y momento!'};
@@ -291,15 +305,6 @@ function fyVal_creacion(g) {
   if (fyContarTipo(segs,'e-') < 1 || fyContarTipo(segs,'e+') < 1)
     return {ok:false, msg:'Necesitas un e⁻ y un e⁺ salientes.'};
   return {ok:true, msg:'¡Correcto! La luz se convierte en materia — con la ayuda del núcleo.'};
-}
-
-function fyVerificarConexionVertice(segs) {
-  /* Verificación simple: hay al menos un vértice con
-     algún otro segmento cercano a él */
-  const vtxs = segs.filter(s => s.tipo === 'vtx');
-  if (!vtxs.length) return false;
-  /* Al menos 2 segmentos no-vértice cerca de algún vértice */
-  return segs.filter(s => s.tipo !== 'vtx').length >= 2;
 }
 
 /* ════════════════════════════════════════════
@@ -358,6 +363,7 @@ function crearPantallaFoton() {
           <div class="fy-leyenda-item">🔵 Arrastra el <b>extremo</b> de una línea para rotar</div>
           <div class="fy-leyenda-item">⚫ Arrastra el <b>centro</b> para mover</div>
           <div class="fy-leyenda-item">🔗 Acerca extremos para <b>conectar</b></div>
+          <div class="fy-leyenda-item">🟡 Donde se juntan <b>tres extremos</b> nace un vértice</div>
           <div class="fy-leyenda-item">❌ <b>Doble clic</b> sobre segmento para borrar</div>
         </div>
         <div class="fy-nav-btns">
@@ -532,7 +538,38 @@ function fyDibujar() {
 
   /* Segmentos */
   fyState.segs.forEach(s => fyDibujarSeg(ctx, s));
+
+  /* Nodos: donde se juntan tres o más extremos, se marca el vértice */
+  fyDibujarNodos(ctx);
+
   fyState.segs.forEach(s => fyDibujarHandles(ctx, s));
+}
+
+/* Dibuja un aro dorado en cada punto donde se juntan 3+ extremos */
+function fyDibujarNodos(ctx) {
+  const puntos = new Map();
+  fyState.segs.forEach(s => {
+    const info = FY.BLOQUES[s.tipo];
+    if (info && info.tipo === 'vertex') return;
+    [[s.x1, s.y1], [s.x2, s.y2]].forEach(([x, y]) => {
+      const k = Math.round(x / 4) + ',' + Math.round(y / 4);
+      const p = puntos.get(k) || { x: 0, y: 0, n: 0 };
+      p.x += x; p.y += y; p.n++;
+      puntos.set(k, p);
+    });
+  });
+
+  puntos.forEach(p => {
+    if (p.n < 3) return;
+    const x = p.x / p.n, y = p.y / p.n;
+    ctx.save();
+    ctx.shadowColor = 'rgba(255,215,64,0.9)';
+    ctx.shadowBlur = 14;
+    ctx.beginPath(); ctx.arc(x, y, 9, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,215,64,0.22)'; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = 'rgba(255,215,64,0.95)'; ctx.stroke();
+    ctx.restore();
+  });
 }
 
 function fyDibujarSnaps(ctx) {
