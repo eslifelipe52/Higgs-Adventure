@@ -113,7 +113,7 @@ const FY_NIVELES = [
         validacion: g=>({ok:false, msg:'¡Un solo fotón no puede conservar energía Y momento simultáneamente! La naturaleza exige al menos DOS fotones. Corrige el diagrama.'}),
         explicacion:'Las leyes de conservación son inflexibles: con un solo fotón es imposible satisfacer ambas a la vez.', dificultad:'intermedio', esTrampa:true },
       { id:'3.2', consigna:'Corrige: la aniquilación e⁻e⁺ produce DOS fotones.',
-        pista:'Dos puntos de unión, cada uno con dos líneas de partícula y un fotón γ.',
+        pista:'Un solo punto de unión con cuatro líneas: el e⁻ y el e⁺ entran, y los dos fotones γ salen en direcciones opuestas.',
         validacion: g=>fyVal_aniquilacion(g,['e-','e+'],['y','y']),
         explicacion:'Dos fotones en direcciones opuestas conservan energía y momento. Base del PET médico.', dificultad:'intermedio' },
       { id:'3.3', consigna:'Un rayo gamma crea un par e⁻e⁺ cerca de un núcleo.',
@@ -325,11 +325,15 @@ function fyVal_dispersion(g, particulas, boson) {
 function fyVal_aniquilacion(g, entrada, salida) {
   if (!g || !g.segs) return {ok:false, msg:'Diagrama vacío.'};
   const segs = g.segs;
-  if (fyContarNodos(segs) < 2)
-    return {ok:false, msg:'La aniquilación requiere al menos dos puntos de unión.'};
+  /* La aniquilación e⁻e⁺ → γγ es UN solo punto de unión con cuatro líneas:
+     la pareja entra y los dos fotones salen. */
+  if (fyContarNodos(segs) < 1)
+    return {ok:false, msg:'Necesitas un punto donde se junten las cuatro líneas: e⁻, e⁺ y los dos fotones.'};
   const nFot = fyContarTipo(segs,'y') + fyContarTipo(segs,'yv');
   if (nFot < 2)
     return {ok:false, msg:'¡Se necesitan DOS fotones para conservar energía y momento!'};
+  if (fyContarTipo(segs,'e-') < 1 || fyContarTipo(segs,'e+') < 1)
+    return {ok:false, msg:'Faltan las dos partículas que se aniquilan: un e⁻ y un e⁺.'};
   return {ok:true, msg:`¡Correcto! Aniquilación con ${nFot} fotones — leyes de conservación satisfechas.`};
 }
 
@@ -913,7 +917,13 @@ function fyValidarActual() {
   fyState.intentos=(fyState.intentos||0)+1;
   const res=ej.validacion({segs:fyState.segs});
 
-  if(res.ok){
+  /* Ejercicio «trampa» (3.1): su validador siempre responde que no, porque
+     el objetivo es descubrir que con un solo fotón es imposible. Se da por
+     superado al comprobarlo, mostrando la explicación; si no, el nivel se
+     quedaría atascado en 0/3 para siempre. */
+  const esTrampa = !!ej.esTrampa;
+
+  if(res.ok || esTrampa){
     fyState.combos++;
     fyMostrarFb(true, res.msg, ej.explicacion);
     if(nv.puntuado){
