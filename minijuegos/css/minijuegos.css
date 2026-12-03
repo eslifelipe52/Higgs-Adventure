@@ -18,9 +18,10 @@
    ════════════════════════════════════════ */
 .arcade-btn {
   position: absolute;
-  /* Esquina superior derecha, justo bajo la barra de navegación: se ve nada
-     más entrar en el Modelo Estándar. */
-  top: 10px; right: 26px;
+  /* A media altura del borde derecho: se ve al entrar y no tapa el aviso ni
+     la rejilla. Se centra con «top» (no con transform) para no chocar con la
+     animación de flotación, que usa transform. */
+  top: calc(50% - 72px); right: 26px;
   bottom: auto; left: auto;
   z-index: 20;
   cursor: pointer;

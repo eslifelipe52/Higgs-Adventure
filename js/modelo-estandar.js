@@ -133,20 +133,21 @@ function renderBloqueoBanner() {
   const faltan  = info.faltan || [];
 
   banner.classList.remove('hidden');
+  /* Se muestra solo el mínimo necesario para abrir la etapa, con su unidad.
+     El contenido total de cada minijuego queda en el tooltip. */
+  const singular = { 'niveles': 'nivel', 'módulos': 'módulo', 'nivel': 'nivel', 'módulo': 'módulo' };
   banner.innerHTML = `
     <span>
       <strong>Etapa ${sig} · ${Progreso.ETAPAS[sig].nombre}</strong> bloqueada —
-      así van los minijuegos de la Etapa ${info.etapa}
-      (se abre al superar el mínimo de cada uno):
+      para abrirla necesitas superar:
       ${faltan.length
         ? faltan.map(j => {
-            /* Mismas cifras y unidades que el perfil: contenido real del
-               minijuego, no el umbral para desbloquear. El umbral queda en
-               el tooltip. */
             const c = Progreso.contenido(j.id);
-            const hechos = Math.min(j.hechos, c.total);
-            return `<span title="Se abre al superar ${j.requeridos}">` +
-                   `${_nombreJuegoBanner(j.id)} (${hechos}/${c.total} ${c.unidad})</span>`;
+            const hechos = Math.min(j.hechos, j.requeridos);
+            const unidad = (j.requeridos === 1 ? singular[c.unidad] : c.unidad) || c.unidad;
+            const total  = Math.min(j.hechos, c.total);
+            return `<span title="Llevas ${total} de ${c.total} ${c.unidad}">` +
+                   `${_nombreJuegoBanner(j.id)} (${hechos}/${j.requeridos} ${unidad})</span>`;
           }).join(' · ')
         : 'todo listo'}
     </span>
