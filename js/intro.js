@@ -26,6 +26,94 @@ function terminarIntro() {
   showScreen('me');
 }
 
+/* ══════════════════════════════════════════
+   MAPA DE ETAPAS
+   Se muestra al pulsar «Comenzar exploración» en la portada: explica cómo
+   está organizada la aventura antes de entrar a la introducción.
+   ══════════════════════════════════════════ */
+const ETAPAS_MAPA = [
+  { n: 0, nombre: 'Introducción interactiva',
+    desc: 'Bases históricas y conceptuales: de la manzana al interior del átomo.',
+    color: '#00e5ff' },
+  { n: 1, nombre: 'Modelo Estándar · Generación 1',
+    desc: 'Los quarks y leptones estables que forman toda la materia que conoces.',
+    color: '#ff6d00' },
+  { n: 2, nombre: 'Generaciones 2 y 3',
+    desc: 'Las copias pesadas: decaimiento, radiación y rayos cósmicos.',
+    color: '#7c4dff' },
+  { n: 3, nombre: 'Bosones gauge y diagramas de Feynman',
+    desc: 'Las interacciones: cómo se hablan las partículas entre sí.',
+    color: '#00b0ff' },
+  { n: 4, nombre: 'Bosón de Higgs',
+    desc: 'Historia, experimento y mecanismo: de dónde sale la masa.',
+    color: '#ffd740' }
+];
+
+function _mapaHTML() {
+  const hecha = (typeof introCompletada === 'function') && introCompletada();
+  const filas = ETAPAS_MAPA.map(e => `
+    <li class="mapa-etapa" style="--etapa-color:${e.color}">
+      <span class="mapa-num">${e.n}</span>
+      <div class="mapa-texto">
+        <div class="mapa-nombre">${e.nombre}</div>
+        <div class="mapa-desc">${e.desc}</div>
+      </div>
+    </li>`).join('');
+
+  return `
+    <div class="mapa-card">
+      <button class="mapa-cerrar" onclick="cerrarMapaEtapas()" title="Cerrar">✕ Cerrar</button>
+      <div class="mapa-kicker">Cómo está organizada esta aventura</div>
+      <h2 class="mapa-titulo">Cinco etapas, de lo que ves a lo más pequeño</h2>
+      <p class="mapa-intro">
+        Cada etapa abre contenido nuevo y sus propios minijuegos. No se juega una
+        vez y se olvida: lo que aprendes en una etapa vuelve a aparecer en las
+        siguientes.
+      </p>
+      <ol class="mapa-lista">${filas}</ol>
+      <div class="mapa-nota">
+        🎮 <strong>Los minijuegos se van ampliando</strong> a medida que desbloqueas
+        contenido: aprendizaje cíclico y acumulativo.
+      </div>
+      <button class="mapa-btn" onclick="empezarDesdeMapa()">
+        ${hecha ? 'Ir al Modelo Estándar →' : 'Empezar por la introducción (Etapa 0) →'}
+      </button>
+    </div>`;
+}
+
+function abrirMapaEtapas() {
+  let ov = document.getElementById('mapa-etapas');
+  if (!ov) {
+    ov = document.createElement('div');
+    ov.id = 'mapa-etapas';
+    ov.className = 'mapa-overlay';
+    ov.addEventListener('click', e => { if (e.target === ov) cerrarMapaEtapas(); });
+    document.body.appendChild(ov);
+  }
+  /* Se regenera cada vez para que el botón diga lo correcto */
+  ov.innerHTML = _mapaHTML();
+  ov.classList.remove('hidden');
+
+  /* Escape cierra */
+  if (!abrirMapaEtapas._tecla) {
+    abrirMapaEtapas._tecla = e => {
+      if (e.key === 'Escape') cerrarMapaEtapas();
+    };
+    document.addEventListener('keydown', abrirMapaEtapas._tecla);
+  }
+}
+
+function cerrarMapaEtapas() {
+  const ov = document.getElementById('mapa-etapas');
+  if (ov) ov.classList.add('hidden');
+}
+
+function empezarDesdeMapa() {
+  cerrarMapaEtapas();
+  if (typeof introCompletada === 'function' && introCompletada()) showScreen('me');
+  else showScreen('intro');
+}
+
 function renderIntroStep(step) {
   introStep = step;
   const data  = INTRO_STEPS[step];
